@@ -1,0 +1,30 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+joint_trajectory_controller:
+  ros__parameters:
+    type: joint_trajectory_controller/JointTrajectoryController
+    joints:
+      - FL
+      - FL_leg
+      - FL_foot
+      - FR
+      - FR_leg
+      - FR_foot
+      - BL
+      - BL_leg
+      - BL_foot
+      - BR
+      - BR_leg
+      - BR_foot
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
