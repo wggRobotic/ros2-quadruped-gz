@@ -103,7 +103,7 @@
         <box size="0.035 0.114 0.075" />
       </geometry>
     </collision>
-    <visual>
+    <visual>contr
       <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
       <geometry>
         <box size="0.035 0.114 0.075" />
@@ -592,81 +592,82 @@
     <parent link="BL_lower_leg" />
     <child link="BL_paw" />
   </joint>
+
   <ros2_control name="GazeboSimSystem" type="system">
     <hardware>
       <plugin>gz_ros2_control/GazeboSimSystem</plugin>
     </hardware>
 
     <joint name="FL">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="FL_leg">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="FL_foot">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <!-- Beispiel für ein Bein-Joint -->
     <joint name="FR">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="FR_leg">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="FR_foot">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <!-- Wiederhole für alle Beine und Gelenke deines Robodogs -->
     <joint name="BL">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="BL_leg">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="BL_foot">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="BR">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="BR_leg">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
 
     <joint name="BR_foot">
-      <command_interface name="position" />
+      <command_interface name="effort" />
       <state_interface name="position" />
       <state_interface name="velocity" />
     </joint>
@@ -675,7 +676,7 @@
 
   <gazebo>
     <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-      <parameters>$(find quadruped_gz)/config/robodog_controller.yaml</parameters>
+      <parameters>$(find quadruped_gz)/config/robodog_eff_controller.yaml</parameters>
     </plugin>
   </gazebo>
 </robot>

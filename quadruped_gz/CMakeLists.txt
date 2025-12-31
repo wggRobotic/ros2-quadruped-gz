@@ -12,17 +12,17 @@ find_package(sensor_msgs REQUIRED)
 find_package(trajectory_msgs REQUIRED)
 
 # Add executables
-add_executable(simple_joint_controller src/simple_joint_controller.cpp)
+add_executable(simple_joint_pos_controller src/simple_joint_pos_controller.cpp)
 
 # Link dependencies
-ament_target_dependencies(simple_joint_controller
+ament_target_dependencies(simple_joint_pos_controller
   rclcpp
   sensor_msgs
   trajectory_msgs
 )
 
 # Install executables
-install(TARGETS simple_joint_controller
+install(TARGETS simple_joint_pos_controller
   RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 

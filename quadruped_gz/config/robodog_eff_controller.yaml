@@ -1,0 +1,27 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    effort_controller:
+      type: forward_command_controller/ForwardCommandController
+
+effort_controller:
+  ros__parameters:
+    type: forward_command_controller/ForwardCommandController
+    joints:
+      - FL
+      - FL_leg
+      - FL_foot
+      - FR
+      - FR_leg
+      - FR_foot
+      - BL
+      - BL_leg
+      - BL_foot
+      - BR
+      - BR_leg
+      - BR_foot
+    interface_name: effort

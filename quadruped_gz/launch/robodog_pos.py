@@ -20,7 +20,7 @@ def generate_launch_description():
             ' ',
             PathJoinSubstitution(
                 [FindPackageShare('quadruped_gz'),
-                 'urdf', 'robodog.xacro.urdf']
+                 'urdf', 'robodog_pos.xacro.urdf']
             ),
         ]
     )
@@ -29,7 +29,7 @@ def generate_launch_description():
         [
             FindPackageShare('quadruped_gz'),
             'config',
-            'robodog_controller.yaml',
+            'robodog_pos_controller.yaml',
         ]
     )
 
