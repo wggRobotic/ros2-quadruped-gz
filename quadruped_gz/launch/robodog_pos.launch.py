@@ -33,6 +33,8 @@ def generate_launch_description():
         ]
     )
 
+# ------------------------------------------------------------------------------
+
     node_robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
@@ -61,6 +63,7 @@ def generate_launch_description():
         executable='spawner',
         arguments=['joint_state_broadcaster'],
     )
+    
     joint_trajectory_controller_spawner = Node(
         package='controller_manager',
         executable='spawner',
@@ -76,9 +79,19 @@ def generate_launch_description():
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
-        arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
+        arguments=[
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+            '/imu/data_raw@sensor_msgs/msg/Imu[gz.msgs.IMU'
+        ],
         output='screen'
     )
+    
+    joint_trajectory_republisher = Node(
+        package='quadruped_gz',
+        executable='simple_joint_pos_controller',
+        output='screen'
+    )
+    
 
     return LaunchDescription([
         # Launch gazebo environment
@@ -98,6 +111,12 @@ def generate_launch_description():
             event_handler=OnProcessExit(
                 target_action=joint_state_broadcaster_spawner,
                 on_exit=[joint_trajectory_controller_spawner],
+            )
+        ),
+        RegisterEventHandler(
+            event_handler=OnProcessExit(
+                target_action=joint_trajectory_controller_spawner,
+                on_exit=[joint_trajectory_republisher]
             )
         ),
         bridge,
