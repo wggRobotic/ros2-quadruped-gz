@@ -32,27 +32,13 @@ leg_controller:
     lower_leg_length: 0.165
     
     # Control Parameters
-    control_frequency: 100.0  # Hz
+    control_frequency: 20.0  # Hz
     natural_frequency: 20.0
-    
-    # Gait Parameters
-    swing_height: 0.02  # meters
-    stance_duration: 0.3  # seconds
-    swing_duration: 0.2  # seconds
-    
-    # PD Controller Gains
-    position_kp: [0.8, 0.8, 0.8]
-    position_kd: [1.0, 1.0, 1.0]
-    swing_kp: [0.8, 0.8, 0.8]
-    swing_kd: [1.0, 1.0, 1.0]
+
+    swing_kd: [0.0, 0.0, 0.0]
     
     # Torque Limits (in Nm) - adjust to your servo specs
-    max_torque: [2.0, 2.0, 2.0]
     torque_limits: [2.0, 2.0, 2.0]
     
-    # Velocity Limits (rad/s)
-    max_velocity: [3.14, 3.14, 3.14]
+    robot_description: "robot_description"
     
-    # Position Limits (rad)
-    min_position: [-1.57, -1.57, -1.57]
-    max_position: [1.57, 1.57, 1.57]

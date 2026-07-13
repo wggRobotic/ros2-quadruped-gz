@@ -1,0 +1,14 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/corvus/workspace/ros2_ws/build/quaternionconverter",
+        "/home/corvus/workspace/ros2_ws/install/quaternionconverter/lib/python3.12/site-packages",
+        "/home/corvus/workspace/ros2_ws/install/quadruped_interfaces/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/corvus/workspace/ros2_ws/build/quaternionconverter",
+        "/home/corvus/workspace/ros2_ws/install/quaternionconverter/lib/python3.12/site-packages",
+        "/home/corvus/workspace/ros2_ws/install/quadruped_interfaces/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}
